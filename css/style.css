@@ -65,7 +65,7 @@ h3 { font-size: 26px; font-weight: 600; }
 .shift-lights i.on:nth-child(n+10) { background: var(--red-2); box-shadow: 0 0 10px var(--red-2); }
 .header__bar { display: flex; align-items: center; gap: 32px; height: 70px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { border-radius: 50%; }
+.brand img { object-fit: contain; }
 .brand span { font: 700 22px/1 var(--head); text-transform: uppercase; letter-spacing: .02em; }
 .brand small { display: block; font: 500 10px/1 var(--body); letter-spacing: .3em; color: var(--muted); margin-top: 4px; }
 .nav { display: flex; gap: 28px; margin-left: auto; }
