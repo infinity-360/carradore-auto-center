@@ -10,6 +10,7 @@
   <meta property="og:image" content="assets/logo.png">
   <meta name="theme-color" content="#0c0c0d">
   <link rel="icon" href="assets/logo.png">
+  <link rel="preload" as="image" href="assets/logo-transparente.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,8 +57,15 @@
   </header>
 
   <main>
+    <!-- INTRO VÍDEO -->
+    <section class="intro" aria-label="Carradore Auto Center">
+      <video class="intro__video" src="assets/intro.mp4" poster="assets/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <img class="intro__logo" src="assets/logo-transparente.png" alt="Carradore Auto Center" width="566" height="415">
+      <a href="#inicio" class="scroll-cue" aria-label="Rolar para o conteúdo"><span></span></a>
+    </section>
+
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="eyebrow reveal">Araranguá · SC</p>

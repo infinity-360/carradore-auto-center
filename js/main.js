@@ -45,21 +45,27 @@
     rpmOut.textContent = v.toFixed(1);
   };
 
-  // Startup "rev": sweep to redline and back, then idle
+  // Startup "rev" when the gauge first comes into view: sweep to redline and back, then idle
+  const hero = $(".hero");
   if (startup) {
-    const t0 = performance.now();
-    const rev = (t) => {
-      const p = Math.min((t - t0) / 1400, 1);
-      rpm = MAX * Math.sin(p * Math.PI) * (1 - p * 0.1);
-      setNeedle(rpm);
-      if (p < 1) requestAnimationFrame(rev); else { startup = false; loop(); }
-    };
-    setTimeout(() => requestAnimationFrame(rev), 400);
+    const gio = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      gio.disconnect();
+      const t0 = performance.now() + 300;
+      const rev = (t) => {
+        const p = Math.max(0, Math.min((t - t0) / 1400, 1));
+        rpm = MAX * Math.sin(p * Math.PI) * (1 - p * 0.1);
+        setNeedle(rpm);
+        if (p < 1) requestAnimationFrame(rev); else { startup = false; loop(); }
+      };
+      requestAnimationFrame(rev);
+    }, { threshold: 0.5 });
+    gio.observe($(".gauge"));
   } else loop();
 
   function loop() {
     // Needle follows scroll through the hero; small jitter at idle feels like a running engine
-    const p = Math.min(scrollY / innerHeight, 1);
+    const p = Math.max(0, Math.min(-hero.getBoundingClientRect().top / innerHeight, 1));
     target = 0.9 + p * 6.6 + (reduce ? 0 : (Math.random() - 0.5) * 0.06);
     rpm += (target - rpm) * 0.12;
     setNeedle(rpm);
